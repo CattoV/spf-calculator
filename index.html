@@ -7,6 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Nunito', sans-serif;
       background: #FFF8F0;
@@ -14,55 +15,121 @@
       color: #2C2418;
       padding: 2rem 1rem;
     }
+
     .container { max-width: 680px; margin: 0 auto; }
+
     .sun-header { text-align: center; margin-bottom: 2rem; }
     .sun-emoji { font-size: 52px; display: block; margin-bottom: 0.5rem; animation: spin 8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     h1 { font-family: 'Quicksand', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 0.25rem; }
     .subtitle { font-size: 14px; color: #7A6652; }
+
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     .card { background: white; border: 1px solid #F0E0CC; border-radius: 16px; padding: 1rem; }
     .card.full { grid-column: 1 / -1; }
-    .card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A08060; margin-bottom: 0.75rem; }
+
+    .card-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #A08060; margin-bottom: 0.75rem;
+    }
+
     .slider-row { margin-bottom: 0.75rem; }
     .slider-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .slider-name { font-size: 13px; }
     .slider-val { font-size: 13px; font-weight: 700; }
     input[type=range] { width: 100%; accent-color: #E8944A; }
+
     .toggle-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .toggle-btn { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 20px; border: 1px solid #DDD; background: #F7F0E8; color: #7A6652; cursor: pointer; transition: all 0.15s; }
+    .toggle-btn {
+      font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600;
+      padding: 5px 10px; border-radius: 20px; border: 1px solid #DDD;
+      background: #F7F0E8; color: #7A6652; cursor: pointer; transition: all 0.15s;
+    }
     .toggle-btn.active { background: #E8944A; color: white; border-color: #E8944A; }
+
+    .type-btn {
+      font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 20px; border: 1px solid #DDD;
+      background: #F7F0E8; color: #7A6652; cursor: pointer; transition: all 0.15s;
+    }
+    .type-btn.active { background: #7B6CF6; color: white; border-color: #7B6CF6; }
+
+    .tip-box {
+      margin-top: 0.5rem; padding: 0.6rem 0.8rem;
+      border-radius: 10px; border: 1px solid #F0E0CC;
+      background: #FFF8F0; font-size: 12px; color: #7A6652;
+      line-height: 1.55; transition: all 0.2s;
+    }
+    .tip-intro {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: #A08060; margin-bottom: 3px;
+    }
+
     .result-section { background: #FFF3E0; border-radius: 16px; padding: 1.25rem; border: 1px solid #F0D8B0; }
-    .stats-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; }
+    .stats-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .stat { text-align: center; }
     .stat-num { font-family: 'Quicksand', sans-serif; font-size: 22px; font-weight: 700; }
     .stat-lbl { font-size: 10px; color: #A08060; display: block; }
-    .bar-bg { flex: 1; height: 14px; background: white; border-radius: 7px; overflow: hidden; border: 1px solid #F0D8B0; }
+
+    .bar-bg { flex: 1; min-width: 100px; height: 14px; background: white; border-radius: 7px; overflow: hidden; border: 1px solid #F0D8B0; }
     .bar-fill { height: 100%; border-radius: 7px; transition: width 0.4s, background 0.4s; }
     .bar-labels { display: flex; justify-content: space-between; font-size: 10px; color: #A08060; margin-top: 3px; }
-    .advice { font-size: 13px; color: #7A6652; line-height: 1.6; padding: 0.75rem; background: white; border-radius: 10px; border: 1px solid #F0E0CC; }
-    @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } .card.full { grid-column: 1; } }
+
+    .advice {
+      font-size: 13px; color: #7A6652; line-height: 1.6;
+      padding: 0.75rem; background: white; border-radius: 10px; border: 1px solid #F0E0CC;
+    }
+
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .card.full { grid-column: 1; }
+      .stats-row { gap: 0.75rem; }
+    }
   </style>
 </head>
 <body>
 <div class="container">
+
   <div class="sun-header">
     <span class="sun-emoji">&#9728;&#65039;</span>
     <h1>Your real-world sun protection</h1>
     <p class="subtitle">SPF on the label isn't the whole story. Let's find yours.</p>
   </div>
+
   <div class="grid">
+
     <div class="card">
       <div class="card-label">&#128142; Sunscreen</div>
-      <div class="slider-row">
-        <div class="slider-header"><span class="slider-name">Label SPF</span><span class="slider-val" id="spf-out">SPF 50</span></div>
+
+      <div class="card-label" style="margin-bottom:0.4rem;font-size:10px;">What type?</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.5rem;" id="type-group">
+        <button class="type-btn active" data-type="liquid">&#128167; Liquid</button>
+        <button class="type-btn" data-type="spray">&#128168; Spray</button>
+        <button class="type-btn" data-type="stick">&#129526; Stick</button>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-intro" id="tip-intro">For liquid sunscreen</div>
+        <span id="tip-text">The average adult face is 200&ndash;300 cm&sup2;. Since most sunscreens are calculated at 2 mg/cm&sup2;, this means <strong>0.4&ndash;0.6 g for your face</strong> &mdash; about the size of two peas of liquid sunscreen.</span>
+      </div>
+
+      <div class="slider-row" style="margin-top:0.75rem;">
+        <div class="slider-header">
+          <span class="slider-name">Label SPF</span>
+          <span class="slider-val" id="spf-out">SPF 50</span>
+        </div>
         <input type="range" id="spf" min="5" max="100" step="5" value="50">
       </div>
+
       <div class="slider-row">
-        <div class="slider-header"><span class="slider-name">How thick you applied it</span><span class="slider-val" id="thick-out">~Half</span></div>
+        <div class="slider-header">
+          <span class="slider-name">How thick you applied it</span>
+          <span class="slider-val" id="thick-out">~Half</span>
+        </div>
         <input type="range" id="thick" min="1" max="4" step="1" value="2">
       </div>
     </div>
+
     <div class="card">
       <div class="card-label">&#128085; Clothing</div>
       <div class="toggle-group" id="clothing-group">
@@ -80,29 +147,46 @@
         </div>
       </div>
     </div>
+
     <div class="card">
       <div class="card-label">&#127760; Location &amp; sky</div>
       <div class="slider-row">
-        <div class="slider-header"><span class="slider-name">Latitude</span><span class="slider-val" id="lat-out">30&deg;N</span></div>
+        <div class="slider-header">
+          <span class="slider-name">Latitude (equator = more UV)</span>
+          <span class="slider-val" id="lat-out">30&deg;N</span>
+        </div>
         <input type="range" id="lat" min="0" max="65" step="5" value="30">
       </div>
       <div class="slider-row">
-        <div class="slider-header"><span class="slider-name">Altitude (km)</span><span class="slider-val" id="alt-out">0 km</span></div>
+        <div class="slider-header">
+          <span class="slider-name">Altitude (km)</span>
+          <span class="slider-val" id="alt-out">0 km</span>
+        </div>
         <input type="range" id="alt" min="0" max="4" step="0.5" value="0">
       </div>
       <div class="slider-row">
-        <div class="slider-header"><span class="slider-name">Cloud cover</span><span class="slider-val" id="cloud-out">Clear</span></div>
+        <div class="slider-header">
+          <span class="slider-name">Cloud cover</span>
+          <span class="slider-val" id="cloud-out">Clear</span>
+        </div>
         <input type="range" id="cloud" min="0" max="3" step="1" value="0">
       </div>
     </div>
+
     <div class="card">
       <div class="card-label">&#127797; Environment</div>
       <div class="slider-row">
-        <div class="slider-header"><span class="slider-name">Shade</span><span class="slider-val" id="shade-out">None</span></div>
+        <div class="slider-header">
+          <span class="slider-name">Shade</span>
+          <span class="slider-val" id="shade-out">None</span>
+        </div>
         <input type="range" id="shade" min="0" max="3" step="1" value="0">
       </div>
       <div class="slider-row">
-        <div class="slider-header"><span class="slider-name">Time of day</span><span class="slider-val" id="time-out">Noon</span></div>
+        <div class="slider-header">
+          <span class="slider-name">Time of day</span>
+          <span class="slider-val" id="time-out">Noon</span>
+        </div>
         <input type="range" id="tod" min="0" max="4" step="1" value="2">
       </div>
       <div style="margin-top:0.5rem;">
@@ -114,84 +198,138 @@
         </div>
       </div>
     </div>
+
     <div class="card full result-section">
       <div class="card-label">Your real-world protection</div>
       <div class="stats-row">
-        <div class="stat"><div class="stat-num" id="eff-spf">—</div><span class="stat-lbl">effective SPF</span></div>
-        <div style="flex:1;">
+        <div class="stat">
+          <div class="stat-num" id="eff-spf">—</div>
+          <span class="stat-lbl">effective SPF</span>
+        </div>
+        <div style="flex:1;min-width:100px;">
           <div class="bar-bg"><div class="bar-fill" id="pct-bar" style="width:0%;background:#E8944A;"></div></div>
           <div class="bar-labels"><span>0% UV blocked</span><span>100%</span></div>
         </div>
-        <div class="stat"><div class="stat-num" id="pct-blocked">—%</div><span class="stat-lbl">UV blocked</span></div>
-        <div class="stat"><div class="stat-num" id="burn-time">—</div><span class="stat-lbl">min to burn</span></div>
+        <div class="stat">
+          <div class="stat-num" id="pct-blocked">—%</div>
+          <span class="stat-lbl">UV blocked</span>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="burn-time">—</div>
+          <span class="stat-lbl">min to burn (fair skin)</span>
+        </div>
       </div>
       <div class="advice" id="advice-box">Adjust the sliders to see your protection level.</div>
     </div>
+
   </div>
 </div>
+
 <script>
   const thickLabels = ['Barely any','~Half','Good amount','Full coverage'];
   const cloudLabels = ['Clear','Partly cloudy','Mostly cloudy','Overcast'];
   const cloudMult   = [1.0, 0.80, 0.65, 0.40];
   const shadeLabels = ['None','Dappled tree','Deep shade','Indoors/window'];
   const shadeMult   = [1.0, 0.70, 0.45, 0.15];
-  const timeLabels  = ['Early AM / Late PM','Morning / Afternoon','Noon','Mid-morning','Late morning'];
+  const timeLabels  = ['Early AM / Late PM','Morning / Afternoon','Noon','Mid-morning / Mid-aft.','Late morning / Early aft.'];
   const timeMult    = [0.2, 0.55, 1.0, 0.75, 0.90];
+
+  const typeTips = {
+    liquid: {
+      intro: 'For liquid sunscreen',
+      text: 'The average adult face is 200–300 cm². Since most sunscreens are calculated at 2 mg/cm², this means <strong>0.4–0.6 g for your face</strong> — about the size of two peas of liquid sunscreen.'
+    },
+    spray: {
+      intro: 'For spray sunscreen',
+      text: 'Spray until your skin looks glistening, diva! ✨ And please — rub it in after. Sprays are notoriously under-applied when left unrubbed.'
+    },
+    stick: {
+      intro: 'For stick sunscreen',
+      text: 'Apply liberally — go over each area at least 2–3 times to make sure you’re getting enough product onto the skin.'
+    }
+  };
+
   const $ = id => document.getElementById(id);
-  function readToggle(gid) { const a = document.querySelector('#'+gid+' .active'); return a ? parseFloat(a.dataset.val) : 1.0; }
+
+  function readToggle(gid) {
+    const a = document.querySelector('#' + gid + ' .active');
+    return a ? parseFloat(a.dataset.val) : 1.0;
+  }
+
   function initToggle(gid) {
     document.getElementById(gid).querySelectorAll('.toggle-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.getElementById(gid).querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active'); update();
+        btn.classList.add('active');
+        update();
       });
     });
   }
+
   ['clothing-group','hat-group','reflect-group'].forEach(initToggle);
+
+  document.getElementById('type-group').querySelectorAll('.type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('type-group').querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = btn.dataset.type;
+      $('tip-intro').textContent = typeTips[t].intro;
+      $('tip-text').innerHTML = typeTips[t].text;
+      update();
+    });
+  });
+
   ['spf','thick','lat','alt','cloud','shade','tod'].forEach(id => $(id).addEventListener('input', update));
+
   function update() {
     const spf = parseInt($('spf').value);
-    const thickIdx = parseInt($('thick').value)-1;
+    const thickIdx = parseInt($('thick').value) - 1;
     const lat = parseInt($('lat').value);
     const alt = parseFloat($('alt').value);
     const cloudIdx = parseInt($('cloud').value);
     const shadeIdx = parseInt($('shade').value);
     const todIdx = parseInt($('tod').value);
-    $('spf-out').textContent = 'SPF '+spf;
+
+    $('spf-out').textContent = 'SPF ' + spf;
     $('thick-out').textContent = thickLabels[thickIdx];
-    $('lat-out').textContent = lat+'\u00b0N';
-    $('alt-out').textContent = alt.toFixed(1)+' km';
+    $('lat-out').textContent = lat + '\u00b0N';
+    $('alt-out').textContent = alt.toFixed(1) + ' km';
     $('cloud-out').textContent = cloudLabels[cloudIdx];
     $('shade-out').textContent = shadeLabels[shadeIdx];
     $('time-out').textContent = timeLabels[todIdx];
-    const thickM = [0.20,0.50,0.75,1.0][thickIdx];
-    const latM = 1.0 - (lat/90)*0.65;
-    const altM = 1.0 + alt*0.10;
+
+    const thickM = [0.20, 0.50, 0.75, 1.0][thickIdx];
+    const latM = 1.0 - (lat / 90) * 0.65;
+    const altM = 1.0 + alt * 0.10;
     const actualSPF = spf * thickM;
-    const uvBlocked = 1-(1/actualSPF);
+    const uvBlocked = 1 - (1 / actualSPF);
     const clothingBlocked = readToggle('clothing-group');
-    const hatBlocked = 1-readToggle('hat-group');
-    const combined = 1-(1-uvBlocked)*(1-clothingBlocked)*(1-hatBlocked);
-    const envF = cloudMult[cloudIdx]*shadeMult[shadeIdx]*timeMult[todIdx]*latM*altM*readToggle('reflect-group');
-    const effSPF = Math.min(999, Math.max(1, Math.round(1/(1-Math.min(0.9998,combined)))));
-    const pct = Math.round(Math.min(0.9998,combined)*100);
-    const burn = Math.round(10*effSPF/envF);
-    $('eff-spf').textContent = 'SPF '+effSPF;
-    $('pct-blocked').textContent = pct+'%';
-    $('burn-time').textContent = burn>=600?'>600':burn<5?'<5':''+burn;
+    const hatBlocked = 1 - readToggle('hat-group');
+    const combined = 1 - (1 - uvBlocked) * (1 - clothingBlocked) * (1 - hatBlocked);
+    const envF = cloudMult[cloudIdx] * shadeMult[shadeIdx] * timeMult[todIdx] * latM * altM * readToggle('reflect-group');
+    const effSPF = Math.min(999, Math.max(1, Math.round(1 / (1 - Math.min(0.9998, combined)))));
+    const pct = Math.round(Math.min(0.9998, combined) * 100);
+    const burn = Math.round(10 * effSPF / envF);
+
+    $('eff-spf').textContent = 'SPF ' + effSPF;
+    $('pct-blocked').textContent = pct + '%';
+    $('burn-time').textContent = burn >= 600 ? '>600' : burn < 5 ? '<5' : '' + burn;
+
     const bar = $('pct-bar');
-    bar.style.width = pct+'%';
-    bar.style.background = pct>=97?'#3B8A5A':pct>=90?'#E8944A':pct>=75?'#D4A017':'#C0392B';
+    bar.style.width = pct + '%';
+    bar.style.background = pct >= 97 ? '#3B8A5A' : pct >= 90 ? '#E8944A' : pct >= 75 ? '#D4A017' : '#C0392B';
+
     let advice = '';
-    if(thickIdx===0) advice += 'Most people apply way too little — try using more sunscreen. ';
-    if(cloudIdx>=2) advice += 'Clouds block UV but not completely — up to 80% still gets through. ';
-    if(readToggle('reflect-group')>1.1) advice += 'Sand, water, and snow bounce extra UV at you from below. ';
-    if(pct<80) advice += 'Your protection is pretty low. Consider shade, more coverage, or higher SPF. ';
-    if(burn<20&&burn>0) advice += 'You could burn quickly! Reapply and seek shade. ';
-    if(pct>=97&&burn>120) advice += 'Great protection! Remember to reapply every 2 hours. ';
-    if(!advice) advice = 'Every layer — shade, clothes, and sunscreen — adds up. You\'re doing great!';
+    if (thickIdx === 0) advice += 'Most people apply way too little \u2014 try using more sunscreen for better protection. ';
+    if (cloudIdx >= 2) advice += 'Clouds block UV but not completely \u2014 up to 80% still gets through on overcast days. ';
+    if (readToggle('reflect-group') > 1.1) advice += 'Sand, water, and snow bounce extra UV at you from below. ';
+    if (pct < 80) advice += 'Your protection is pretty low right now. Consider shade, more coverage, or higher SPF. ';
+    if (burn < 20 && burn > 0) advice += 'You could burn quickly! Reapply and seek shade. ';
+    if (pct >= 97 && burn > 120) advice += 'Great protection! Remember to reapply every 2 hours. ';
+    if (!advice) advice = 'Every layer \u2014 shade, clothes, and sunscreen \u2014 adds up. You\'re doing great!';
     $('advice-box').textContent = advice;
   }
+
   update();
 </script>
 </body>
