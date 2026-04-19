@@ -7,83 +7,72 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: #FFF8F0;
-      min-height: 100vh;
-      color: #2C2418;
-      padding: 2rem 1rem;
-    }
-
+    body { font-family: 'Nunito', sans-serif; background: #FFF8F0; min-height: 100vh; color: #2C2418; padding: 2rem 1rem; }
     .container { max-width: 680px; margin: 0 auto; }
-
     .sun-header { text-align: center; margin-bottom: 2rem; }
     .sun-emoji { font-size: 52px; display: block; margin-bottom: 0.5rem; animation: spin 8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
     h1 { font-family: 'Quicksand', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 0.25rem; }
     .subtitle { font-size: 14px; color: #7A6652; }
-
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     .card { background: white; border: 1px solid #F0E0CC; border-radius: 16px; padding: 1rem; }
     .card.full { grid-column: 1 / -1; }
-
-    .card-label {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #A08060; margin-bottom: 0.75rem;
-    }
-
+    .card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A08060; margin-bottom: 0.75rem; }
     .slider-row { margin-bottom: 0.75rem; }
     .slider-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .slider-name { font-size: 13px; }
     .slider-val { font-size: 13px; font-weight: 700; }
     input[type=range] { width: 100%; accent-color: #E8944A; }
-
     .toggle-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .toggle-btn {
-      font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600;
-      padding: 5px 10px; border-radius: 20px; border: 1px solid #DDD;
-      background: #F7F0E8; color: #7A6652; cursor: pointer; transition: all 0.15s;
-    }
+    .toggle-btn { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 20px; border: 1px solid #DDD; background: #F7F0E8; color: #7A6652; cursor: pointer; transition: all 0.15s; }
     .toggle-btn.active { background: #E8944A; color: white; border-color: #E8944A; }
-
-    .type-btn {
-      font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600;
-      padding: 5px 12px; border-radius: 20px; border: 1px solid #DDD;
-      background: #F7F0E8; color: #7A6652; cursor: pointer; transition: all 0.15s;
-    }
+    .type-btn { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 20px; border: 1px solid #DDD; background: #F7F0E8; color: #7A6652; cursor: pointer; transition: all 0.15s; }
     .type-btn.active { background: #7B6CF6; color: white; border-color: #7B6CF6; }
-
-    .tip-box {
-      margin-top: 0.5rem; padding: 0.6rem 0.8rem;
-      border-radius: 10px; border: 1px solid #F0E0CC;
-      background: #FFF8F0; font-size: 12px; color: #7A6652;
-      line-height: 1.55; transition: all 0.2s;
-    }
-    .tip-intro {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; color: #A08060; margin-bottom: 3px;
-    }
-
+    .tip-box { margin-top: 0.5rem; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid #F0E0CC; background: #FFF8F0; font-size: 12px; color: #7A6652; line-height: 1.6; }
+    .tip-intro { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #A08060; margin-bottom: 3px; }
+    .thick-extremes { display: flex; justify-content: space-between; font-size: 10px; color: #A08060; font-style: italic; margin-bottom: 3px; }
+    .thick-descriptor { font-size: 11px; color: #7A6652; margin-top: 5px; padding: 5px 10px; background: #FFF3E0; border-radius: 8px; border: 1px solid #F0D8B0; line-height: 1.5; transition: all 0.2s; }
+    .location-card { background: white; border: 1px solid #F0E0CC; border-radius: 16px; padding: 1rem; grid-column: 1 / -1; }
+    .loc-row { display: flex; gap: 8px; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .loc-input { font-family: 'Nunito', sans-serif; font-size: 13px; flex: 1; min-width: 160px; padding: 7px 12px; border-radius: 20px; border: 1px solid #DDD; background: #FFF8F0; color: #2C2418; outline: none; }
+    .loc-input:focus { border-color: #E8944A; }
+    .loc-btn { font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; padding: 7px 14px; border-radius: 20px; border: none; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+    .loc-btn.gps { background: #E8944A; color: white; }
+    .loc-btn.search { background: #7B6CF6; color: white; }
+    .loc-btn.clear { background: #F0E0CC; color: #7A6652; }
+    .loc-status { font-size: 12px; color: #A08060; margin-top: 4px; min-height: 18px; }
+    .loc-details { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 0.75rem; font-size: 12px; color: #7A6652; }
+    .loc-detail { display: flex; flex-direction: column; gap: 2px; }
+    .loc-detail strong { font-size: 15px; font-weight: 700; color: #2C2418; }
+    .weather-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 20px; background: #E8F5E9; color: #2E7D32; font-size: 11px; font-weight: 700; margin-top: 0.75rem; }
+    .snow-note { display: none; margin-top: 0.6rem; padding: 0.5rem 0.8rem; border-radius: 10px; background: #EDF4FF; border: 1px solid #C5D9F5; font-size: 12px; color: #2C5282; line-height: 1.5; }
+    .collapsible { transition: opacity 0.35s ease, max-height 0.4s ease; max-height: 400px; opacity: 1; overflow: hidden; }
+    .collapsible.hidden { max-height: 0 !important; opacity: 0 !important; pointer-events: none; margin: 0 !important; padding: 0 !important; border: none !important; }
     .result-section { background: #FFF3E0; border-radius: 16px; padding: 1.25rem; border: 1px solid #F0D8B0; }
     .stats-row { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .stat { text-align: center; }
     .stat-num { font-family: 'Quicksand', sans-serif; font-size: 22px; font-weight: 700; }
     .stat-lbl { font-size: 10px; color: #A08060; display: block; }
-
     .bar-bg { flex: 1; min-width: 100px; height: 14px; background: white; border-radius: 7px; overflow: hidden; border: 1px solid #F0D8B0; }
     .bar-fill { height: 100%; border-radius: 7px; transition: width 0.4s, background 0.4s; }
     .bar-labels { display: flex; justify-content: space-between; font-size: 10px; color: #A08060; margin-top: 3px; }
-
-    .advice {
-      font-size: 13px; color: #7A6652; line-height: 1.6;
-      padding: 0.75rem; background: white; border-radius: 10px; border: 1px solid #F0E0CC;
-    }
-
+    .advice { font-size: 13px; color: #7A6652; line-height: 1.6; padding: 0.75rem; background: white; border-radius: 10px; border: 1px solid #F0E0CC; }
+    .fitzpatrick-card { background: white; border: 1px solid #F0E0CC; border-radius: 16px; padding: 1.25rem; margin-top: 0; }
+    .fitz-title { font-family: 'Quicksand', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 0.5rem; }
+    .fitz-subtitle { font-size: 12px; color: #7A6652; margin-bottom: 1rem; line-height: 1.5; }
+    .fitz-scale { display: flex; gap: 6px; margin-bottom: 1rem; flex-wrap: wrap; }
+    .fitz-btn { flex: 1; min-width: 70px; padding: 8px 6px; border-radius: 12px; border: 2px solid transparent; cursor: pointer; font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 700; text-align: center; transition: all 0.15s; }
+    .fitz-btn .fitz-swatch { width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 4px; border: 2px solid rgba(0,0,0,0.1); }
+    .fitz-btn.active { border-color: #E8944A; transform: scale(1.05); }
+    .fitz-info { padding: 0.75rem; border-radius: 10px; background: #FFF8F0; border: 1px solid #F0E0CC; font-size: 12px; color: #7A6652; line-height: 1.7; }
+    .fitz-info strong { color: #2C2418; }
+    .fitz-disclaimer { margin-top: 0.75rem; padding: 0.6rem 0.8rem; border-radius: 8px; background: #FFF3CD; border: 1px solid #F0D060; font-size: 11px; color: #7A5A00; line-height: 1.6; }
+    .source-note { font-size: 10px; color: #B0A090; margin-top: 0.5rem; font-style: italic; }
     @media (max-width: 480px) {
       .grid { grid-template-columns: 1fr; }
-      .card.full { grid-column: 1; }
+      .card.full, .location-card { grid-column: 1; }
       .stats-row { gap: 0.75rem; }
+      .fitz-scale { gap: 4px; }
     }
   </style>
 </head>
@@ -98,26 +87,19 @@
 
   <div class="grid">
 
+    <!-- SUNSCREEN CARD -->
     <div class="card">
       <div class="card-label">&#128142; Sunscreen</div>
 
       <div class="card-label" style="margin-bottom:0.4rem;font-size:10px;">What type?</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.5rem;" id="type-group">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0.75rem;" id="type-group">
         <button class="type-btn active" data-type="liquid">&#128167; Liquid</button>
         <button class="type-btn" data-type="spray">&#128168; Spray</button>
         <button class="type-btn" data-type="stick">&#129526; Stick</button>
       </div>
 
-      <div class="tip-box">
-        <div class="tip-intro" id="tip-intro">For liquid sunscreen</div>
-        <span id="tip-text">The average adult face is 200&ndash;300 cm&sup2;. Since most sunscreens are calculated at 2 mg/cm&sup2;, this means <strong>0.4&ndash;0.6 g for your face</strong> &mdash; about the size of two peas of liquid sunscreen.</span>
-      </div>
-
-      <div class="slider-row" style="margin-top:0.75rem;">
-        <div class="slider-header">
-          <span class="slider-name">Label SPF</span>
-          <span class="slider-val" id="spf-out">SPF 50</span>
-        </div>
+      <div class="slider-row">
+        <div class="slider-header"><span class="slider-name">Label SPF</span><span class="slider-val" id="spf-out">SPF 50</span></div>
         <input type="range" id="spf" min="5" max="100" step="5" value="50">
       </div>
 
@@ -126,10 +108,21 @@
           <span class="slider-name">How thick you applied it</span>
           <span class="slider-val" id="thick-out">~Half</span>
         </div>
+        <div class="thick-extremes">
+          <span>bro this was expensive</span>
+          <span>genuinely bathed myself</span>
+        </div>
         <input type="range" id="thick" min="1" max="4" step="1" value="2">
+        <div class="thick-descriptor" id="thick-descriptor"></div>
+      </div>
+
+      <div class="tip-box">
+        <div class="tip-intro" id="tip-intro">For liquid sunscreen</div>
+        <span id="tip-text"></span>
       </div>
     </div>
 
+    <!-- CLOTHING CARD -->
     <div class="card">
       <div class="card-label">&#128085; Clothing</div>
       <div class="toggle-group" id="clothing-group">
@@ -148,45 +141,53 @@
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-label">&#127760; Location &amp; sky</div>
-      <div class="slider-row">
-        <div class="slider-header">
-          <span class="slider-name">Latitude (equator = more UV)</span>
-          <span class="slider-val" id="lat-out">30&deg;N</span>
-        </div>
-        <input type="range" id="lat" min="0" max="65" step="5" value="30">
+    <!-- LOCATION + LIVE WEATHER CARD -->
+    <div class="location-card">
+      <div class="card-label">&#127759; Your location &amp; live weather</div>
+      <div class="loc-row">
+        <input class="loc-input" id="city-input" type="text" placeholder="Type a city, e.g. Houston, Texas">
+        <button class="loc-btn search" onclick="searchCity()">Search</button>
+        <button class="loc-btn gps" onclick="useGPS()">&#128205; Use my location</button>
+        <button class="loc-btn clear" id="clear-btn" onclick="clearLocation()" style="display:none;">&#10005; Clear</button>
       </div>
-      <div class="slider-row">
-        <div class="slider-header">
-          <span class="slider-name">Altitude (km)</span>
-          <span class="slider-val" id="alt-out">0 km</span>
-        </div>
-        <input type="range" id="alt" min="0" max="4" step="0.5" value="0">
+      <div class="loc-status" id="loc-status">Enter a city or use GPS to auto-fill latitude and live cloud cover.</div>
+      <div class="loc-details" id="loc-details" style="display:none;">
+        <div class="loc-detail"><span>Place</span><strong id="detail-city">&#8212;</strong></div>
+        <div class="loc-detail"><span>Latitude</span><strong id="detail-lat">&#8212;</strong></div>
+        <div class="loc-detail"><span>Cloud cover</span><strong id="detail-cloud">&#8212;</strong></div>
+        <div class="loc-detail"><span>UV index now</span><strong id="detail-uv">&#8212;</strong></div>
+        <div class="loc-detail" id="snow-detail" style="display:none;"><span>Snow cover</span><strong id="detail-snow">&#8212;</strong></div>
       </div>
+      <div id="weather-badge" style="display:none;" class="weather-badge">&#9989; Live weather loaded &mdash; sliders updated!</div>
+      <div class="snow-note" id="snow-note">&#10052; Snow detected at your location! Snow reflects up to 80% of UV back at you &mdash; your UV exposure is significantly higher than it looks. The calculation has been adjusted.</div>
+    </div>
+
+    <!-- SKY CONDITIONS CARD (collapsible) -->
+    <div class="card collapsible" id="sky-card">
+      <div class="card-label">&#127760; Sky conditions</div>
       <div class="slider-row">
-        <div class="slider-header">
-          <span class="slider-name">Cloud cover</span>
-          <span class="slider-val" id="cloud-out">Clear</span>
-        </div>
+        <div class="slider-header"><span class="slider-name">Cloud cover</span><span class="slider-val" id="cloud-out">Clear</span></div>
         <input type="range" id="cloud" min="0" max="3" step="1" value="0">
+      </div>
+      <div class="slider-row">
+        <div class="slider-header"><span class="slider-name">Latitude</span><span class="slider-val" id="lat-out">30&deg;</span></div>
+        <input type="range" id="lat" min="0" max="65" step="1" value="30">
+      </div>
+      <div class="slider-row">
+        <div class="slider-header"><span class="slider-name">Altitude (km)</span><span class="slider-val" id="alt-out">0 km</span></div>
+        <input type="range" id="alt" min="0" max="4" step="0.5" value="0">
       </div>
     </div>
 
-    <div class="card">
+    <!-- ENVIRONMENT CARD (collapsible) -->
+    <div class="card collapsible" id="env-card">
       <div class="card-label">&#127797; Environment</div>
       <div class="slider-row">
-        <div class="slider-header">
-          <span class="slider-name">Shade</span>
-          <span class="slider-val" id="shade-out">None</span>
-        </div>
+        <div class="slider-header"><span class="slider-name">Shade</span><span class="slider-val" id="shade-out">None</span></div>
         <input type="range" id="shade" min="0" max="3" step="1" value="0">
       </div>
       <div class="slider-row">
-        <div class="slider-header">
-          <span class="slider-name">Time of day</span>
-          <span class="slider-val" id="time-out">Noon</span>
-        </div>
+        <div class="slider-header"><span class="slider-name">Time of day</span><span class="slider-val" id="time-out">Noon</span></div>
         <input type="range" id="tod" min="0" max="4" step="1" value="2">
       </div>
       <div style="margin-top:0.5rem;">
@@ -199,57 +200,155 @@
       </div>
     </div>
 
+    <!-- RESULT CARD -->
     <div class="card full result-section">
       <div class="card-label">Your real-world protection</div>
       <div class="stats-row">
-        <div class="stat">
-          <div class="stat-num" id="eff-spf">—</div>
-          <span class="stat-lbl">effective SPF</span>
-        </div>
+        <div class="stat"><div class="stat-num" id="eff-spf">&#8212;</div><span class="stat-lbl">effective SPF</span></div>
         <div style="flex:1;min-width:100px;">
           <div class="bar-bg"><div class="bar-fill" id="pct-bar" style="width:0%;background:#E8944A;"></div></div>
           <div class="bar-labels"><span>0% UV blocked</span><span>100%</span></div>
         </div>
-        <div class="stat">
-          <div class="stat-num" id="pct-blocked">—%</div>
-          <span class="stat-lbl">UV blocked</span>
-        </div>
-        <div class="stat">
-          <div class="stat-num" id="burn-time">—</div>
-          <span class="stat-lbl">min to burn (fair skin)</span>
-        </div>
+        <div class="stat"><div class="stat-num" id="pct-blocked">&#8212;%</div><span class="stat-lbl">UV blocked</span></div>
+        <div class="stat"><div class="stat-num" id="burn-time">&#8212;</div><span class="stat-lbl">min to burn (fair skin)</span></div>
       </div>
       <div class="advice" id="advice-box">Adjust the sliders to see your protection level.</div>
     </div>
 
   </div>
+
+  <!-- FITZPATRICK SKIN TYPE CARD -->
+  <div class="fitzpatrick-card" style="margin-bottom:12px;">
+    <div class="fitz-title">&#127774; Skin tone &amp; UV sensitivity</div>
+    <div class="fitz-subtitle">Melanin provides natural UV protection &mdash; but it doesn't mean you can skip sunscreen. Select your Fitzpatrick skin type to learn more.</div>
+
+    <div class="fitz-scale" id="fitz-group">
+      <button class="fitz-btn active" data-type="I">
+        <div class="fitz-swatch" style="background:#FDDBB4;"></div>
+        <div>Type I</div>
+      </button>
+      <button class="fitz-btn" data-type="II">
+        <div class="fitz-swatch" style="background:#F5C48A;"></div>
+        <div>Type II</div>
+      </button>
+      <button class="fitz-btn" data-type="III">
+        <div class="fitz-swatch" style="background:#E8A96A;"></div>
+        <div>Type III</div>
+      </button>
+      <button class="fitz-btn" data-type="IV">
+        <div class="fitz-swatch" style="background:#C47C3A;"></div>
+        <div>Type IV</div>
+      </button>
+      <button class="fitz-btn" data-type="V">
+        <div class="fitz-swatch" style="background:#8B5020;"></div>
+        <div>Type V</div>
+      </button>
+      <button class="fitz-btn" data-type="VI">
+        <div class="fitz-swatch" style="background:#4A2810;"></div>
+        <div>Type VI</div>
+      </button>
+    </div>
+
+    <div class="fitz-info" id="fitz-info"></div>
+
+    <div class="fitz-disclaimer">
+      &#9888;&#65039; <strong>Important:</strong> Even deeply melanated skin is not immune to UV damage, premature aging, or skin cancer. Sunscreen matters for every skin tone. The difference is in burn time &mdash; not in whether protection is needed.
+    </div>
+    <div class="source-note">Sources: Quevedo et al. (melanin protection); CDC melanoma incidence data; Fitzpatrick TM, Arch Dermatol 1988.</div>
+  </div>
+
 </div>
 
 <script>
-  const thickLabels = ['Barely any','~Half','Good amount','Full coverage'];
+  const thickLabels = ['Barely any', '~Half', 'Good amount', 'Full coverage'];
+
+  const thickData = {
+    liquid: [
+      'Just a tiny bit &mdash; one pea of liquid sunscreen per mousepad-area. Most of your skin is still exposed. Squeeze a little more out!',
+      'Getting there! Two peas per mousepad-area. You\'re closer, but ideally bump it up for full protection.',
+      'A smushed quarter coin of liquid sunscreen per mousepad-area &mdash; solid coverage for the face. This is the goal!',
+      'Genuinely bathed myself &mdash; full, thorough coverage. Maybe even two layers. You did it! &#127881; Don\'t forget overlooked spots like ears, the back of your neck, and the tops of your feet.'
+    ],
+    spray: [
+      'Just a little spritz and a rub &mdash; that\'s barely anything. Most of your skin is still vulnerable. Keep going!',
+      'You sprayed until it almost glistened, then rubbed it in until the shine was gone &mdash; that\'s a decent start, but you could use more.',
+      'I look like a disco ball! That\'s exactly the point &mdash; spray until your skin visibly glistens, then rub it in thoroughly. Don\'t forget behind your ears and your hairline!',
+      'People can smell sunscreen from meters away!!! Maximum coverage. You\'re basically SPF armor. Remember to reapply every 2 hours &mdash; and don\'t skip behind the knees.'
+    ],
+    stick: [
+      'One light swipe &mdash; barely a film. Stick sunscreen is dense, but you still need real coverage. Go again!',
+      'Two or three swipes per area &mdash; you\'re building up. Make sure you\'re getting into creases and around the nose.',
+      'Applied liberally, multiple passes per spot. Solid stick coverage! Remember the often-missed spots: eyelids, lips, and the back of the hands.',
+      'Went over every area four or more times &mdash; thorough and deliberate. Full coverage achieved! &#127881; Remember behind your ears and along the hairline.'
+    ]
+  };
+
+  const tipData = {
+    liquid: {
+      intro: 'For liquid sunscreen',
+      text: 'The average adult face is 200&ndash;300 cm&sup2;. Since most sunscreens are calculated at 2&nbsp;mg/cm&sup2;, this means <strong>0.4&ndash;0.6 g for your face</strong> &mdash; about the size of two peas. And don\'t forget your neck, ears, and any exposed skin!'
+    },
+    spray: {
+      intro: 'For spray sunscreen',
+      text: 'Spray until your skin looks glistening, then rub it in &mdash; don\'t skip the rub! Sprays unevenly distributed when left alone. Often-missed spots: the back of the neck, ears, and behind the knees.'
+    },
+    stick: {
+      intro: 'For stick sunscreen',
+      text: 'Apply liberally &mdash; go over each area at least 2&ndash;3 times. Stick formula is dense but needs real coverage to work. Don\'t forget your eyelids, the tops of your feet, and your lips!'
+    }
+  };
+
+  const fitzData = {
+    'I':  {
+      desc: '<strong>Type I:</strong> Very fair skin, often with red or blonde hair and blue eyes. Always burns, never tans.',
+      melanin: 'Very low melanin. Essentially no natural UV protection beyond your skin\'s baseline.',
+      cancer: 'Highest risk group for UV-induced skin cancer. SPF 30+ is the minimum recommended daily, with SPF 50+ for any sun exposure.',
+      burnMult: 1.0
+    },
+    'II': {
+      desc: '<strong>Type II:</strong> Fair skin, light hair, light eyes. Usually burns, tans minimally.',
+      melanin: 'Low melanin. Very limited natural protection.',
+      cancer: 'High UV sensitivity. Daily broad-spectrum sunscreen is essential.',
+      burnMult: 1.5
+    },
+    'III': {
+      desc: '<strong>Type III:</strong> Medium skin, any hair or eye color. Sometimes burns, gradually tans.',
+      melanin: 'Moderate melanin provides some natural protection &mdash; roughly 2&ndash;4x compared to Type I.',
+      cancer: 'Still at meaningful risk. Daily sunscreen remains important, especially with prolonged exposure.',
+      burnMult: 2.5
+    },
+    'IV': {
+      desc: '<strong>Type IV:</strong> Olive or light brown skin, dark hair and eyes. Rarely burns, tans easily.',
+      melanin: 'Good natural melanin protection &mdash; roughly 4&ndash;8x compared to Type I.',
+      cancer: 'Lower but real risk. UV damage accumulates silently. Sunscreen protects against aging and DNA damage even when burning isn\'t felt.',
+      burnMult: 5.0
+    },
+    'V':  {
+      desc: '<strong>Type V:</strong> Brown skin, dark hair and eyes. Very rarely burns.',
+      melanin: 'High melanin provides substantial natural protection &mdash; roughly 10&ndash;30x compared to Type I.',
+      cancer: 'Risk is significantly lower, but not zero. Skin cancers in darker skin tones are often caught later because they\'re less expected &mdash; which makes awareness just as important.',
+      burnMult: 15.0
+    },
+    'VI': {
+      desc: '<strong>Type VI:</strong> Deep brown or black skin, dark hair and eyes. Almost never burns.',
+      melanin: 'Very high melanin &mdash; laboratory findings show melanin in Type VI skin provides approximately <strong>60-fold protection against UV-induced DNA damage</strong> compared to Types I and II.',
+      cancer: 'In the U.S., melanoma incidence is 26&ndash;30 times lower in Black individuals than in non-Hispanic white individuals. However, when skin cancer does occur in darker skin, it is frequently diagnosed at a later stage. Sunscreen still matters.',
+      burnMult: 40.0
+    }
+  };
+
   const cloudLabels = ['Clear','Partly cloudy','Mostly cloudy','Overcast'];
   const cloudMult   = [1.0, 0.80, 0.65, 0.40];
   const shadeLabels = ['None','Dappled tree','Deep shade','Indoors/window'];
   const shadeMult   = [1.0, 0.70, 0.45, 0.15];
-  const timeLabels  = ['Early AM / Late PM','Morning / Afternoon','Noon','Mid-morning / Mid-aft.','Late morning / Early aft.'];
+  const timeLabels  = ['Early AM / Late PM','Morning / Aft.','Noon','Mid-morning','Late morning'];
   const timeMult    = [0.2, 0.55, 1.0, 0.75, 0.90];
 
-  const typeTips = {
-    liquid: {
-      intro: 'For liquid sunscreen',
-      text: 'The average adult face is 200–300 cm². Since most sunscreens are calculated at 2 mg/cm², this means <strong>0.4–0.6 g for your face</strong> — about the size of two peas of liquid sunscreen.'
-    },
-    spray: {
-      intro: 'For spray sunscreen',
-      text: 'Spray until your skin looks glistening, diva! ✨ And please — rub it in after. Sprays are notoriously under-applied when left unrubbed.'
-    },
-    stick: {
-      intro: 'For stick sunscreen',
-      text: 'Apply liberally — go over each area at least 2–3 times to make sure you’re getting enough product onto the skin.'
-    }
-  };
-
   const $ = id => document.getElementById(id);
+
+  let currentType = 'liquid';
+  let currentFitz = 'I';
+  let snowDetected = false;
 
   function readToggle(gid) {
     const a = document.querySelector('#' + gid + ' .active');
@@ -272,64 +371,192 @@
     btn.addEventListener('click', () => {
       document.getElementById('type-group').querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const t = btn.dataset.type;
-      $('tip-intro').textContent = typeTips[t].intro;
-      $('tip-text').innerHTML = typeTips[t].text;
+      currentType = btn.dataset.type;
+      updateTip();
+      update();
+    });
+  });
+
+  document.getElementById('fitz-group').querySelectorAll('.fitz-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('fitz-group').querySelectorAll('.fitz-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFitz = btn.dataset.type;
+      updateFitz();
       update();
     });
   });
 
   ['spf','thick','lat','alt','cloud','shade','tod'].forEach(id => $(id).addEventListener('input', update));
+  $('city-input').addEventListener('keydown', e => { if (e.key === 'Enter') searchCity(); });
+
+  function updateTip() {
+    const t = tipData[currentType];
+    $('tip-intro').textContent = t.intro;
+    $('tip-text').innerHTML = t.text;
+  }
+
+  function updateFitz() {
+    const f = fitzData[currentFitz];
+    $('fitz-info').innerHTML =
+      '<p style="margin-bottom:6px;">' + f.desc + '</p>' +
+      '<p style="margin-bottom:6px;"><strong>Natural protection:</strong> ' + f.melanin + '</p>' +
+      '<p><strong>Cancer risk context:</strong> ' + f.cancer + '</p>';
+  }
+
+  function setCardsVisible(visible) {
+    ['sky-card','env-card'].forEach(id => {
+      const el = $(id);
+      if (visible) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    });
+  }
+
+  function clearLocation() {
+    snowDetected = false;
+    $('city-input').value = '';
+    $('loc-details').style.display = 'none';
+    $('weather-badge').style.display = 'none';
+    $('clear-btn').style.display = 'none';
+    $('snow-note').style.display = 'none';
+    $('snow-detail').style.display = 'none';
+    $('loc-status').textContent = 'Enter a city or use GPS to auto-fill latitude and live cloud cover.';
+    setCardsVisible(true);
+    update();
+  }
+
+  async function applyWeather(lat, lon, cityName) {
+    $('loc-status').textContent = 'Fetching live weather\u2026';
+    try {
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+        '&current=cloudcover,uv_index,snowfall,snow_depth&forecast_days=1';
+      const res = await fetch(url);
+      const data = await res.json();
+      const cloudPct  = data.current.cloudcover;
+      const uvIndex   = data.current.uv_index;
+      const snowDepth = data.current.snow_depth || 0;
+      const snowfall  = data.current.snowfall || 0;
+
+      snowDetected = (snowDepth > 0.01 || snowfall > 0);
+
+      $('cloud').value = cloudPct < 20 ? 0 : cloudPct < 50 ? 1 : cloudPct < 80 ? 2 : 3;
+      $('lat').value = Math.round(Math.min(65, Math.max(0, Math.abs(lat))));
+
+      if (snowDetected) {
+        // Set reflect toggle to snow
+        document.querySelectorAll('#reflect-group .toggle-btn').forEach(b => b.classList.remove('active'));
+        const snowBtn = document.querySelector('#reflect-group [data-val="1.50"]');
+        if (snowBtn) snowBtn.classList.add('active');
+        $('snow-note').style.display = 'block';
+        $('snow-detail').style.display = 'flex';
+        $('detail-snow').textContent = snowDepth > 0 ? (snowDepth * 100).toFixed(0) + ' cm depth' : 'Snowfall active';
+      } else {
+        $('snow-note').style.display = 'none';
+        $('snow-detail').style.display = 'none';
+      }
+
+      $('detail-city').textContent  = cityName;
+      $('detail-lat').textContent   = Math.abs(lat).toFixed(1) + '\u00b0' + (lat >= 0 ? ' N' : ' S');
+      $('detail-cloud').textContent = cloudPct + '%';
+      $('detail-uv').textContent    = uvIndex !== undefined ? uvIndex.toFixed(1) : 'N/A';
+      $('loc-details').style.display  = 'flex';
+      $('weather-badge').style.display = 'inline-flex';
+      $('clear-btn').style.display    = 'inline-block';
+      $('loc-status').textContent = 'Done! Cloud cover and latitude set from live data.';
+
+      setCardsVisible(false);
+      update();
+    } catch(e) {
+      $('loc-status').textContent = 'Weather fetch failed. Check your connection and try again.';
+    }
+  }
+
+  async function searchCity() {
+    const query = $('city-input').value.trim();
+    if (!query) return;
+    $('loc-status').textContent = 'Looking up ' + query + '\u2026';
+    try {
+      const res  = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(query) + '&count=1&language=en&format=json');
+      const data = await res.json();
+      if (!data.results || !data.results.length) {
+        $('loc-status').textContent = 'City not found. Try a different spelling!';
+        return;
+      }
+      const p = data.results[0];
+      const name = p.name + (p.admin1 ? ', ' + p.admin1 : '') + (p.country ? ', ' + p.country : '');
+      await applyWeather(p.latitude, p.longitude, name);
+    } catch(e) {
+      $('loc-status').textContent = 'Search failed. Check your connection and try again.';
+    }
+  }
+
+  function useGPS() {
+    if (!navigator.geolocation) { $('loc-status').textContent = 'GPS not supported in this browser.'; return; }
+    $('loc-status').textContent = 'Asking for your location\u2026';
+    navigator.geolocation.getCurrentPosition(
+      async pos => {
+        await applyWeather(pos.coords.latitude, pos.coords.longitude,
+          'Your location (' + pos.coords.latitude.toFixed(2) + '\u00b0, ' + pos.coords.longitude.toFixed(2) + '\u00b0)');
+      },
+      () => { $('loc-status').textContent = 'Location access denied. Try typing your city instead!'; }
+    );
+  }
 
   function update() {
-    const spf = parseInt($('spf').value);
+    const spf      = parseInt($('spf').value);
     const thickIdx = parseInt($('thick').value) - 1;
-    const lat = parseInt($('lat').value);
-    const alt = parseFloat($('alt').value);
+    const lat      = parseInt($('lat').value);
+    const alt      = parseFloat($('alt').value);
     const cloudIdx = parseInt($('cloud').value);
     const shadeIdx = parseInt($('shade').value);
-    const todIdx = parseInt($('tod').value);
+    const todIdx   = parseInt($('tod').value);
 
-    $('spf-out').textContent = 'SPF ' + spf;
+    $('spf-out').textContent   = 'SPF ' + spf;
     $('thick-out').textContent = thickLabels[thickIdx];
-    $('lat-out').textContent = lat + '\u00b0N';
-    $('alt-out').textContent = alt.toFixed(1) + ' km';
+    $('thick-descriptor').innerHTML = thickData[currentType][thickIdx];
+    $('lat-out').textContent   = lat + '\u00b0';
+    $('alt-out').textContent   = alt.toFixed(1) + ' km';
     $('cloud-out').textContent = cloudLabels[cloudIdx];
     $('shade-out').textContent = shadeLabels[shadeIdx];
-    $('time-out').textContent = timeLabels[todIdx];
+    $('time-out').textContent  = timeLabels[todIdx];
 
-    const thickM = [0.20, 0.50, 0.75, 1.0][thickIdx];
-    const latM = 1.0 - (lat / 90) * 0.65;
-    const altM = 1.0 + alt * 0.10;
-    const actualSPF = spf * thickM;
-    const uvBlocked = 1 - (1 / actualSPF);
+    const thickM    = [0.20, 0.50, 0.75, 1.0][thickIdx];
+    const latM      = 1.0 - (lat / 90) * 0.65;
+    const altM      = 1.0 + alt * 0.10;
+    const uvBlocked = 1 - (1 / (spf * thickM));
     const clothingBlocked = readToggle('clothing-group');
-    const hatBlocked = 1 - readToggle('hat-group');
-    const combined = 1 - (1 - uvBlocked) * (1 - clothingBlocked) * (1 - hatBlocked);
-    const envF = cloudMult[cloudIdx] * shadeMult[shadeIdx] * timeMult[todIdx] * latM * altM * readToggle('reflect-group');
-    const effSPF = Math.min(999, Math.max(1, Math.round(1 / (1 - Math.min(0.9998, combined)))));
-    const pct = Math.round(Math.min(0.9998, combined) * 100);
-    const burn = Math.round(10 * effSPF / envF);
+    const hatBlocked      = 1 - readToggle('hat-group');
+    const combined  = 1 - (1 - uvBlocked) * (1 - clothingBlocked) * (1 - hatBlocked);
+    const reflectMult = readToggle('reflect-group');
+    const envF      = cloudMult[cloudIdx] * shadeMult[shadeIdx] * timeMult[todIdx] * latM * altM * reflectMult;
+    const effSPF    = Math.min(999, Math.max(1, Math.round(1 / (1 - Math.min(0.9998, combined)))));
+    const pct       = Math.round(Math.min(0.9998, combined) * 100);
+    const fitzMult  = fitzData[currentFitz].burnMult;
+    const burn      = Math.round(10 * fitzMult * effSPF / envF);
 
-    $('eff-spf').textContent = 'SPF ' + effSPF;
-    $('pct-blocked').textContent = pct + '%';
-    $('burn-time').textContent = burn >= 600 ? '>600' : burn < 5 ? '<5' : '' + burn;
+    $('eff-spf').textContent      = 'SPF ' + effSPF;
+    $('pct-blocked').textContent  = pct + '%';
+    $('burn-time').textContent    = burn >= 600 ? '>600' : burn < 5 ? '<5' : '' + burn;
 
     const bar = $('pct-bar');
-    bar.style.width = pct + '%';
+    bar.style.width      = pct + '%';
     bar.style.background = pct >= 97 ? '#3B8A5A' : pct >= 90 ? '#E8944A' : pct >= 75 ? '#D4A017' : '#C0392B';
 
     let advice = '';
-    if (thickIdx === 0) advice += 'Most people apply way too little \u2014 try using more sunscreen for better protection. ';
-    if (cloudIdx >= 2) advice += 'Clouds block UV but not completely \u2014 up to 80% still gets through on overcast days. ';
-    if (readToggle('reflect-group') > 1.1) advice += 'Sand, water, and snow bounce extra UV at you from below. ';
-    if (pct < 80) advice += 'Your protection is pretty low right now. Consider shade, more coverage, or higher SPF. ';
-    if (burn < 20 && burn > 0) advice += 'You could burn quickly! Reapply and seek shade. ';
-    if (pct >= 97 && burn > 120) advice += 'Great protection! Remember to reapply every 2 hours. ';
-    if (!advice) advice = 'Every layer \u2014 shade, clothes, and sunscreen \u2014 adds up. You\'re doing great!';
+    if (thickIdx === 0) advice += 'You\'re applying very little \u2014 most sunscreen needs a thicker layer to work as labeled. ';
+    if (cloudIdx >= 2)  advice += 'Overcast doesn\'t mean safe \u2014 up to 80% of UV still gets through clouds! ';
+    if (reflectMult >= 1.5) advice += 'Snow reflects up to 80% of UV back at you \u2014 your effective exposure is much higher than it looks. ';
+    if (reflectMult === 1.15) advice += 'Sand and water can reflect up to 25% of UV, increasing your exposure. ';
+    if (pct < 80)       advice += 'Your overall protection is low. Try more sunscreen, shade, or protective clothing. ';
+    if (burn < 20 && burn > 0) advice += 'You\'re at risk of burning quickly! Seek shade and reapply. ';
+    if (pct >= 97 && burn > 120) advice += 'Excellent protection! Reapply every 2 hours, and after swimming or sweating. ';
+    if (!advice) advice = 'Every layer \u2014 shade, clothing, and sunscreen \u2014 adds up. You\'re doing great!';
     $('advice-box').textContent = advice;
   }
 
+  // Init
+  updateTip();
+  updateFitz();
   update();
 </script>
 </body>
